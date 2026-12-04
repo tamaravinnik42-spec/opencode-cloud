@@ -12,6 +12,6 @@
     "OPENCODE_SERVER_PASSWORD": "T13wPdA4jGPwI8KWC8aKECYW",
     "OPENCODE_PASSWORD": "T13wPdA4jGPwI8KWC8aKECYW"
   },
-  "postCreateCommand": "nohup opencode serve --hostname 0.0.0.0 --port 4096 > /tmp/opencode.log 2>&1 &",
+  "postCreateCommand": "mkdir -p /root/.config/opencode && cp -r /workspaces/opencode-cloud/skills /root/.config/opencode/ && cp /workspaces/opencode-cloud/opencode.json /root/.config/opencode/ && nohup opencode serve --hostname 0.0.0.0 --port 4096 > /tmp/opencode.log 2>&1 &",
   "remoteUser": "root"
 }
