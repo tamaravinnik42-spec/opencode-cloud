@@ -1,0 +1,17 @@
+{
+  "name": "OpenCode Cloud",
+  "image": "ghcr.io/anomalyco/opencode:2.4.1",
+  "forwardPorts": [4096],
+  "portsAttributes": {
+    "4096": {
+      "label": "OpenCode API",
+      "onAutoForward": "notify"
+    }
+  },
+  "containerEnv": {
+    "OPENCODE_SERVER_PASSWORD": "T13wPdA4jGPwI8KWC8aKECYW",
+    "OPENCODE_PASSWORD": "T13wPdA4jGPwI8KWC8aKECYW"
+  },
+  "postCreateCommand": "nohup opencode serve --hostname 0.0.0.0 --port 4096 > /tmp/opencode.log 2>&1 &",
+  "remoteUser": "root"
+}
